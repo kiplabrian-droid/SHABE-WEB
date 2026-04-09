@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Media App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: white;
+            overflow: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background: #222;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        nav button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        nav button:hover {
+            background: #666;
+        }
+
+        .page {
+            height: 100vh;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        .content-item {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: #111;
+        }
+
+        .content-item img,
+        .content-item video {
+            max-width: 90%;
+            max-height: 70%;
+            border-radius: 10px;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+        }
+        .home{
+            background: url('Screenshot 2026-04-09 155606.png') no-repeat center center/cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('football')">Football</button>
+        <button onclick="showPage('volleyball')">Volleyball</button>
+        <button onclick="showPage('basketball')">Basketball</button>
+        <button onclick="showPage('cricket')">Cricket</button>
+    </nav>
+
+    <!-- Pages -->
+    <div id="home" class="page active">
+        <div class="content-item">
+            <h1>Welcome to Sports Media</h1>
+            <img src="Screenshot 2026-04-09 155606.png" alt="Home Image">
+        </div>
+    </div>
+
+    <div id="football" class="page">
+        <div class="content-item">
+            <h2>Football Page</h2>
+            <input type="file" accept="image/*,video/*" onchange="previewContent(event, 'football')">
+        </div>
+    </div>
+
+    <div id="volleyball" class="page">
+        <div class="content-item">
+            <h2>Volleyball Page</h2>
+            <input type="file" accept="image/*,video/*" onchange="previewContent(event, 'volleyball')">
+        </div>
+    </div>
+
+    <div id="basketball" class="page">
+        <div class="content-item">
+            <h2>Basketball Page</h2>
+            <input type="file" accept="image/*,video/*" onchange="previewContent(event, 'basketball')">
+        </div>
+    </div>
+
+    <div id="cricket" class="page">
+        <div class="content-item">
+            <h2>Cricket Page</h2>
+            <input type="file" accept="image/*,video/*" onchange="previewContent(event, 'cricket')">
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <button style="position:fixed;bottom:10px;right:10px;z-index:20;" onclick="toggleMusic()">🎵 Music</button>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function previewContent(event, pageId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            const container = document.getElementById(pageId);
+
+            const newItem = document.createElement('div');
+            newItem.classList.add('content-item');
+
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = url;
+                newItem.appendChild(img);
+            } else if (file.type.startsWith('video/')) {
+                const video = document.createElement('video');
+                video.src = url;
+                video.controls = true;
+                newItem.appendChild(video);
+            }
+
+            container.appendChild(newItem);
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
